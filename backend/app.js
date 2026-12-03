@@ -29,10 +29,10 @@ app.get("/",(req,res)=>{
 mongoose.connect(process.env.MONGO_URI).then(()=>{
 
     console.log("connected to database");
-
-    app.listen (PORT,()=>{
-    console.log(`server is running on http://localhost:${PORT}`)
-})
+return app
+//     app.listen (PORT,()=>{
+//     console.log(`server is running on http://localhost:${PORT}`)
+// })
     
 }).catch((error)=>{
 
