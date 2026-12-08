@@ -26,37 +26,35 @@ app.get("/",(req,res)=>{
     })
 })
 
-export default async function handler(req,res){
-    try {
+// export default async function handler(req, res) {
+//   try {
+//     if (mongoose.connection.readyState !== 1) {
+//       await mongoose.connect(process.env.MONGO_URI);
+//     }
 
-        if(mongoose.connection.readystate !==1){
-            await mongoose.connect(process.env.MONGO_URL)
-                return app(req,res)
-            
-        }
-        
-    } catch (error) {
-        return res.status(500).json({
+//     return app(req, res);
 
-            success:false,
-            message:error.message || "failed to connect to database"
-        })
-        
-    }
-}
+//   } catch (error) {
+//     console.error("Database error:", error.message);
 
-// mongoose.connect(process.env.MONGO_URI).then(()=>{
+//     return res.status(500).json({
+//       message: "Database connection failed"
+//     });
+//   }
+// }
 
-//     console.log("connected to database");
-// return app
-// //     app.listen (PORT,()=>{
-// //     console.log(`server is running on http://localhost:${PORT}`)
-// // })
-    
-// }).catch((error)=>{
+mongoose.connect(process.env.MONGO_URI).then(()=>{
 
-//     console.error(error.message || "Failed to connect to database");
-    
+    console.log("connected to database");
+return app
+//     app.listen (PORT,()=>{
+//     console.log(`server is running on http://localhost:${PORT}`)
 // })
+    
+}).catch((error)=>{
 
-// export default app
+    console.error(error.message || "Failed to connect to database");
+    
+})
+
+export default app
