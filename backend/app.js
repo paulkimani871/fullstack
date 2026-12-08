@@ -23,21 +23,37 @@ app.use("/api/v1/products",productRouter)
 app.get("/",(req,res)=>{
     res.json({
         message:"welcome to mongoDb with express"
-    })
 })
 
-mongoose.connect(process.env.MONGO_URI).then(()=>{
+export default async function handler(req,res){
+    try {
 
-    console.log("connected to database");
-return app
-//     app.listen (PORT,()=>{
-//     console.log(`server is running on http://localhost:${PORT}`)
+        if(mongoose.connection .readystate !==1){
+            await mongoose.connect(process.env.MONGO_URL)
+                return app(req,res)
+            
+        }
+        
+    } catch (error) {
+        return res.status(500).json
+        success:false,
+        message:error.message || "failed to connect to database"
+        
+    }
+}
+
+// mongoose.connect(process.env.MONGO_URI).then(()=>{
+
+//     console.log("connected to database");
+// return app
+// //     app.listen (PORT,()=>{
+// //     console.log(`server is running on http://localhost:${PORT}`)
+// // })
+    
+// }).catch((error)=>{
+
+//     console.error(error.message || "Failed to connect to database");
+    
 // })
-    
-}).catch((error)=>{
 
-    console.error(error.message || "Failed to connect to database");
-    
-})
-
-export default app
+// export default app
