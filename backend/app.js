@@ -23,21 +23,24 @@ app.use("/api/v1/products",productRouter)
 app.get("/",(req,res)=>{
     res.json({
         message:"welcome to mongoDb with express"
+    })
 })
 
 export default async function handler(req,res){
     try {
 
-        if(mongoose.connection .readystate !==1){
+        if(mongoose.connection.readystate !==1){
             await mongoose.connect(process.env.MONGO_URL)
                 return app(req,res)
             
         }
         
     } catch (error) {
-        return res.status(500).json
-        success:false,
-        message:error.message || "failed to connect to database"
+        return res.status(500).json({
+
+            success:false,
+            message:error.message || "failed to connect to database"
+        })
         
     }
 }
